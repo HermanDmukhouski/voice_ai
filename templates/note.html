@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Заметка{% endblock %}
+{% block body %}
+<article id="note" data-note-id="{{ note.id }}" data-note-status="{{ note.status }}">
+  <p class="muted">{{ status_labels[note.status] }}</p>
+  {% if note.error %}
+  <p>{{ note.error }}</p>
+  {% endif %}
+  {% if note.status == "failed" %}
+  <button id="retry" type="button">Повторить расшифровку</button>
+  {% endif %}
+  <h1>{{ note_title(note.body, note.created_at) }}</h1>
+  <audio controls src="/api/notes/{{ note.id }}/audio"></audio>
+  {% if note.transcript_raw is not none %}
+  <h2>Исходная расшифровка</h2>
+  <pre>{{ note.transcript_raw }}</pre>
+  {% endif %}
+  {% if note.status == "ready" %}
+  <h2>Текст заметки</h2>
+  <p class="muted">Чат отвечает по этому тексту. Исходная расшифровка выше не меняется.</p>
+  <textarea id="body" rows="10">{{ note.body }}</textarea>
+  <p><button id="save" type="button">Сохранить</button></p>
+  <p id="save-status" class="muted"></p>
+  {% elif note.status != "failed" %}
+  <p class="muted">Жду расшифровку…</p>
+  {% endif %}
+</article>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Заметки{% endblock %}
+{% block body %}
+<section>
+  <h1>Новая заметка</h1>
+  <p class="muted">Надиктуйте мысль на русском или английском. Расшифровка появится на странице заметки, текст можно поправить.</p>
+  <button id="record" type="button">Запись</button>
+  <p id="record-status" class="muted"></p>
+</section>
+<section>
+  <h2>Мои заметки</h2>
+  {% if notes %}
+  <ul class="notes">
+    {% for note in notes %}
+    <li>
+      <a href="/notes/{{ note.id }}">{{ note_title(note.body, note.created_at) }}</a>
+      <span class="muted">{{ status_labels[note.status] }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted">Пока пусто.</p>
+  {% endif %}
+</section>
+{% endblock %}

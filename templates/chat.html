@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Чат{% endblock %}
+{% block body %}
+<section class="chat-layout">
+  <aside>
+    <form action="/chat" method="post">
+      <button type="submit">Новый чат</button>
+    </form>
+    <ul>
+      {% for item in conversations %}
+      <li><a href="/chat/{{ item.id }}">{{ item.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </aside>
+  <div>
+    {% if conversation %}
+    <h1>{{ conversation.title }}</h1>
+    <div id="log">
+      {% for message in messages %}
+      <article class="{{ message.role }}">
+        <p>{{ message.content }}</p>
+        {% for citation in message.citations %}
+        <a href="/notes/{{ citation.note_id }}">{{ citation.title }}</a>
+        <blockquote>{{ citation.excerpt }}</blockquote>
+        {% endfor %}
+      </article>
+      {% endfor %}
+    </div>
+    <form id="ask" data-action="/api/conversations/{{ conversation.id }}/messages">
+      <textarea name="content" rows="3" placeholder="О чём я говорил про отпуск?"></textarea>
+      <button type="submit">Спросить</button>
+    </form>
+    {% else %}
+    <h1>Чат по заметкам</h1>
+    <p class="muted">Спросите по своим записям. В ответе будет ссылка на заметку.</p>
+    <form action="/chat" method="post">
+      <button type="submit">Начать</button>
+    </form>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
